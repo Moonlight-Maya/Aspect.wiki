@@ -26,7 +26,10 @@ Each (client) tick, the following happens:
 - If the user has become unloaded since the last tick:
   - `events.user_unload` will be activated.
   - The global variable `user` will be set back to `null`.
-- If the user entity is loaded, then `events.tick` will be activated.
+- If the user has become loaded since the last tick:
+  - The global variable `user` will be set to the entity.
+  - `events.user_load` will be activated (but *not* `events.user_init` - that one only happens once ever).
+- If the user entity is now loaded, then `events.tick` will be activated.
 - If there is a currently loaded world, then `events.world_tick` will be activated.
 
 Each frame, the following happens:
